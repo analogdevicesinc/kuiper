@@ -15,9 +15,9 @@ mkdir $WORKDIR
 
 echo "Installing Kuiper Imager"
 
-apt install -y /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5/kuiper-imager_2.0.0_arm64.deb
+apt install -y /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-kuiper/kuiper-imager_2.0.0_arm64.deb
 
-rm /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5/kuiper-imager_2.0.0_arm64.deb
+rm /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-kuiper/kuiper-imager_2.0.0_arm64.deb
 
 
 echo "Preparing 32-bit Kuiper image to be customized for CoraZ7s"
@@ -33,7 +33,7 @@ mv $WORKDIR/image_2026-09-21-ADI-Kuiper-Linux-armhf.img $WORKDIR/image_kuiper_32
 
 echo "Preparing the setup script"
 
-mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5/setup-datax-kuiper-workshop.sh /usr/bin
+mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-kuiper/setup-datax-kuiper-workshop.sh /usr/bin
 
 chmod +x /usr/bin/setup-datax-kuiper-workshop.sh
 
