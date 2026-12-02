@@ -19,6 +19,9 @@ rm vscode.deb
 
 echo 'alias code="code --use-inmemory-secretstorage"' >> /etc/bash.bashrc
 
-# Install Claude for analog user
-HOME=/home/analog runuser -u analog -- bash -c 'curl -fsSL https://claude.ai/install.sh | bash'
+mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-sdr/install-claude-code.sh /usr/bin
+chmod +x /usr/bin/install-claude-code.sh
+mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-sdr/install-claude-code.service /etc/systemd/system/
+systemctl enable install-claude-code.service
+
 echo 'export PATH="/home/analog/.local/bin:$PATH"' >> /etc/bash.bashrc

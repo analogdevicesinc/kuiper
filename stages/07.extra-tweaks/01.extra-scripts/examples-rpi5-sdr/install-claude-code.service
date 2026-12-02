@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: BSD-3-Clause
+#
+# kuiper2.0 - Embedded Linux for Analog Devices Products
+#
+# Copyright (c) 2026 Analog Devices, Inc.
+# Author: Alisa-Dariana Roman <alisa.roman@analog.com>
+
+[Unit]
+Description=Install Claude Code for the analog user (waits for network)
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=!/home/analog/.local/bin/claude
+
+[Service]
+Type=oneshot
+User=analog
+Environment=HOME=/home/analog
+ExecStart=/usr/bin/install-claude-code.sh
+TimeoutStartSec=0
+
+[Install]
+WantedBy=multi-user.target
