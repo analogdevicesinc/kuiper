@@ -33,12 +33,19 @@ apt-get install -y "${WORK_DIR}"/datax-workshops-tools-for-ls_*_arm64.deb
 rm -rf "${WORK_DIR}"
 
 # The setup script calls sudo, which cannot allocate a pty inside the build
-# chroot. Disable use_pty only while the script runs.
+# chroot and cannot resolve the build container hostname. Work around both only
+# while the script runs.
 echo 'Defaults !use_pty' > /etc/sudoers.d/99-build-no-pty
 chmod 440 /etc/sudoers.d/99-build-no-pty
+BUILD_HOST=$(hostname)
+HOSTS_BACKUP=$(mktemp)
+cp /etc/hosts "${HOSTS_BACKUP}"
+echo "127.0.0.1 ${BUILD_HOST}" >> /etc/hosts
 
 # Provision the workspace for the default user (groups, boot overlay, exercises,
 # Desktop launchers, Zephyr workspace + SDK)
 SUDO_USER=${WORKSHOP_USER} datax-workshops-tools-for-ls-setup
 
 rm -f /etc/sudoers.d/99-build-no-pty
+cat "${HOSTS_BACKUP}" > /etc/hosts
+rm -f "${HOSTS_BACKUP}"
