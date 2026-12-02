@@ -45,7 +45,7 @@ apt install -y picocom pipx
 
 echo "Installing Claude Code"
 
-runuser -l analog -c 'curl -fsSL https://claude.ai/install.sh | bash'
+HOME=/home/analog runuser -u analog -- bash -c 'curl -fsSL https://claude.ai/install.sh | bash'
 
 echo 'export PATH="/home/analog/.local/bin:$PATH"' >> /etc/bash.bashrc
 
