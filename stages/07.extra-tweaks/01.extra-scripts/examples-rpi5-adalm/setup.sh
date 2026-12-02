@@ -32,6 +32,13 @@ unzip -o "${WORK_DIR}/tools-for-ls.zip" -d "${WORK_DIR}"
 apt-get install -y "${WORK_DIR}"/datax-workshops-tools-for-ls_*_arm64.deb
 rm -rf "${WORK_DIR}"
 
+# The setup script calls sudo, which cannot allocate a pty inside the build
+# chroot. Disable use_pty only while the script runs.
+echo 'Defaults !use_pty' > /etc/sudoers.d/99-build-no-pty
+chmod 440 /etc/sudoers.d/99-build-no-pty
+
 # Provision the workspace for the default user (groups, boot overlay, exercises,
 # Desktop launchers, Zephyr workspace + SDK)
 SUDO_USER=${WORKSHOP_USER} datax-workshops-tools-for-ls-setup
+
+rm -f /etc/sudoers.d/99-build-no-pty
