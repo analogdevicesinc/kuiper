@@ -31,6 +31,11 @@ rm $WORKDIR/image.zip
 mv $WORKDIR/image_2026-09-21-ADI-Kuiper-Linux-armhf.img $WORKDIR/image_kuiper_32_basic_2026.1.0.img
 
 
+echo "Preparing BOOT.BIN"
+
+mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-kuiper/BOOT.bin $WORKDIR
+
+
 echo "Preparing the setup script"
 
 mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-kuiper/setup-datax-kuiper-workshop.sh /usr/bin
@@ -43,3 +48,17 @@ chmod +x /usr/bin/setup-datax-kuiper-workshop.sh
 echo "Installing picocom"
 
 apt install -y picocom
+
+
+echo "Installing Claude Code"
+
+runuser -l analog -c 'curl -fsSL https://claude.ai/install.sh | bash'
+
+echo 'export PATH="/home/analog/.local/bin:$PATH"' >> /etc/bash.bashrc
+
+
+echo "Preparing Python Game"
+
+apt install -y python3-pygame python3-numpy
+
+mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-kuiper/tilt_maze /home/analog/
