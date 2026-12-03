@@ -12,6 +12,9 @@ mkdir -p /home/analog
 # Install Debian package for general exercises
 apt install -y picocom
 
+#Install mcp server pyadi-iio
+python3 -m pip install pyadi-iio[mcp]
+
 # Install Visual Studio Code
 wget -O vscode.deb "https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-arm64"
 echo "n" | dpkg -i vscode.deb
@@ -32,5 +35,7 @@ echo "Created Claude Code skill dirs"
 mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-sdr/waterfall/SKILL.md /home/analog/.claude/skills/capture-data-pluto/
 mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-sdr/FPVideoDetSkill /home/analog/.claude/skills/
 mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-sdr/sdr_exercises.zip /home/analog/
+
+chown -R analog:analog /home/analog/.claude/
 
 echo 'export PATH="/home/analog/.local/bin:$PATH"' >> /etc/bash.bashrc

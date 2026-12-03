@@ -30,3 +30,6 @@ done
 
 echo "install-claude-code: network is up, installing Claude Code..."
 curl -fsSL "$INSTALL_URL" | bash
+
+sleep 1
+claude mcp add pyadi-iio -- pyadi-iio-mcp
