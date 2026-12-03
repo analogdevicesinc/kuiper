@@ -32,6 +32,10 @@ unzip -o "${WORK_DIR}/tools-for-ls.zip" -d "${WORK_DIR}"
 apt-get install -y "${WORK_DIR}"/datax-workshops-tools-for-ls_*_arm64.deb
 rm -rf "${WORK_DIR}"
 
+# Boot the default Raspberry Pi 5 kernel instead of the generic 4kB-page
+# kernel8.img: with kernel8.img the I2C devices (AD5593R, LM75) are not detected.
+sed -i 's/^kernel=kernel8.img/#kernel=kernel8.img/' /boot/config.txt
+
 # The setup script calls sudo, which cannot allocate a pty inside the build
 # chroot and cannot resolve the build container hostname. Work around both only
 # while the script runs.
