@@ -17,7 +17,7 @@ DEBIAN_VERSION=trixie
 DEBIAN_SNAPSHOT=20260701
 #
 # Set the hostname for the system. Default: analog
-HOSTNAME=datax-rpi5-adalm
+HOSTNAME=analog
 #
 # Preserve the Docker container.
 PRESERVE_CONTAINER=n
