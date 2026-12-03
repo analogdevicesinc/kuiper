@@ -1,0 +1,7 @@
+numpy
+scipy
+pylibiio==0.25
+pillow
+PyQt6
+pyqtgraph
+pytest

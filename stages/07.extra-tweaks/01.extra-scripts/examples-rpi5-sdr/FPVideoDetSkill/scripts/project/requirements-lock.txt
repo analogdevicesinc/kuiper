@@ -1,0 +1,7 @@
+numpy==2.5.5
+scipy==1.18.1
+pylibiio==0.25
+pillow==13.0.0
+PyQt6==6.12.1
+pyqtgraph==0.14.0
+pytest==9.2.0

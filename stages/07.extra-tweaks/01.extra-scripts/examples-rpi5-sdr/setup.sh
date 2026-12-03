@@ -24,4 +24,13 @@ chmod +x /usr/bin/install-claude-code.sh
 mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-sdr/install-claude-code.service /etc/systemd/system/
 systemctl enable install-claude-code.service
 
+mkdir -p /home/analog/.claude/skills/
+mkdir -p /home/analog/.claude/skills/capture-data-pluto/
+
+echo "Created Claude Code skill dirs"
+
+mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-sdr/waterfall/SKILL.md /home/analog/.claude/skills/capture-data-pluto/
+mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-sdr/FPVideoDetSkill /home/analog/.claude/skills/
+mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-sdr/sdr_exercises.zip /home/analog/
+
 echo 'export PATH="/home/analog/.local/bin:$PATH"' >> /etc/bash.bashrc
