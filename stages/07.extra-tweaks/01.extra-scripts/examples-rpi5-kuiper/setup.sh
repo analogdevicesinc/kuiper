@@ -27,7 +27,7 @@ chmod +x /usr/bin/setup-datax-kuiper-workshop.sh
 /usr/bin/setup-datax-kuiper-workshop.sh
 
 echo "Installing dependencies"
-apt install -y picocom pipx
+apt install -y --no-install-recommends picocom pipx
 
 echo "Installing Claude Code"
 mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-kuiper/install-claude-code.sh /usr/bin
@@ -37,12 +37,18 @@ systemctl enable install-claude-code.service
 echo 'export PATH="/home/analog/.local/bin:$PATH"' >> /etc/bash.bashrc
 
 echo "Preparing Python Game"
-apt install -y python3-pygame python3-numpy
+apt install -y --no-install-recommends python3-pygame python3-numpy
 mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-kuiper/tilt_maze /home/analog/
 
 echo "Installing Linux for Analog Attach"
 git clone --depth 1 -b xlnx/release/v6.12.y-2026r1 https://github.com/analogdevicesinc/linux.git /home/analog/linux
 chown -R analog:analog /home/analog/linux
+
+echo "Installing Analog Attach CLI"
+apt install -y --no-install-recommends npm
+wget -O /tmp/analog-attach-cli.tgz https://github.com/analogdevicesinc/analog-attach/releases/download/v0.2.0-ga/analog-attach-cli-0.2.0-ga.tgz
+npm install -g /tmp/analog-attach-cli.tgz
+rm -f /tmp/analog-attach-cli.tgz
 
 echo "Preparing booklet"
 mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-kuiper/kuiper.html /home/analog/
