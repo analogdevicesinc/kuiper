@@ -11,9 +11,11 @@ mkdir -p /home/analog
 
 # Install Debian package for general exercises
 apt install -y picocom
+apt install -y fastmcp
 
 #Install mcp server pyadi-iio
-python3 -m pip install pyadi-iio[mcp]
+python3 -m pip install "pyadi-iio[mcp]" --break-system-packages
+python3 -m pip install "genalyzer[fftw]" --break-system-packages
 
 # Install Visual Studio Code
 wget -O vscode.deb "https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-arm64"
