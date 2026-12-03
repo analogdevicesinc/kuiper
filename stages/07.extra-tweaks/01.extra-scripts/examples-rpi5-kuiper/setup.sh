@@ -45,7 +45,7 @@ git clone --depth 1 -b xlnx/release/v6.12.y-2026r1 https://github.com/analogdevi
 chown -R analog:analog /home/analog/linux
 
 echo "Installing Analog Attach CLI"
-apt install -y --no-install-recommends npm
+apt install -y --no-install-recommends npm python3-dev
 wget -O /tmp/analog-attach-cli.tgz https://github.com/analogdevicesinc/analog-attach/releases/download/v0.2.0-ga/analog-attach-cli-0.2.0-ga.tgz
 npm install -g /tmp/analog-attach-cli.tgz
 rm -f /tmp/analog-attach-cli.tgz
