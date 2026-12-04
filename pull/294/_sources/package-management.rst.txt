@@ -125,19 +125,6 @@ checked against the file system structure.
 
    This guard exists to accommodate the use case of users using their own boot files.
 
-Firmware Files
-++++++++++++++
-
-Some parts require device profiles, the initial configuration data, among
-other collaterals. Those files are provided by the
-``adi-<type>-firmware`` packages:
-
-* ``adi-rf-firmware``: parts related to radio frequency applications, such as
-  :adi:`ad9088`.
-
-The files are installed under */usr/lib/firmware* and the driver defers to
-probe if its requested firmware file is missing.
-
 Linux Development
 +++++++++++++++++
 
