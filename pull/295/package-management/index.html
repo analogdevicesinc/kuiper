@@ -334,25 +334,29 @@ requiring to manually copy the updated version after the update
 </section>
 <section id="firmware-files">
 <h4>Firmware Files<a class="headerlink" href="#firmware-files" title="Link to this heading"></a></h4>
-<p>The <code class="docutils literal notranslate"><span class="pre">adi-firmware</span></code> package provides the firmware for some ADI parts; those
-files usually contain a device profile, the initial configuration data for
-a device.</p>
-<p>The files are installed under <em>/lib/firmware</em> and the driver defers to probe if
-its requested firmware file is missing.</p>
+<p>Some parts require device profiles, the initial configuration data, among
+other collaterals. Those files are provided by the
+<code class="docutils literal notranslate"><span class="pre">adi-&lt;type&gt;-firmware</span></code> packages:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">adi-rf-firmware</span></code>: parts related to radio frequency applications, such as
+<a class="icon adi reference external" href="https://www.analog.com/ad9088" target="_blank">ad9088</a>.</p></li>
+</ul>
+<p>The files are installed under <em>/usr/lib/firmware</em> and the driver defers to
+probe if its requested firmware file is missing.</p>
 </section>
 <section id="linux-development">
 <h4>Linux Development<a class="headerlink" href="#linux-development" title="Link to this heading"></a></h4>
 <p>Beyond the boot packages from the previous section, the following Linux
 development packages are provided:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">adi-&lt;config&gt;-devel</span></code>: Development files for out of tree modules
+<li><p><code class="docutils literal notranslate"><span class="pre">adi-&lt;config&gt;-kernel-devel</span></code>: Development files for out of tree modules
 compilation.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">adi-&lt;config&gt;-headers</span></code>: Header files, for user space (UAPI).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">adi-&lt;config&gt;-kernel-headers</span></code>: Header files, for user space (UAPI).</p></li>
 </ul>
 <p>See <a class="icon link reference external" href="https://analogdevicesinc.github.io/linux/kernel_modules/#kernel-modules" target="_blank" title="(in Linux Drivers)"><span>Kernel modules</span></a> for how to compile out-of-tree kernel
 modules, replacing the “raw S3” steps with the files already provided by the
-<code class="docutils literal notranslate"><span class="pre">-devel</span></code> Debian package. Example package names: <code class="docutils literal notranslate"><span class="pre">adi-zynq-devel</span></code>,
-<code class="docutils literal notranslate"><span class="pre">adi-socfpga-headers</span></code></p>
+<code class="docutils literal notranslate"><span class="pre">-kernel-devel</span></code> Debian package. Example package names:
+<code class="docutils literal notranslate"><span class="pre">adi-zynq-kernel-devel</span></code>, <code class="docutils literal notranslate"><span class="pre">adi-socfpga-kernel-headers</span></code></p>
 </section>
 </section>
 <section id="discovering-packages">

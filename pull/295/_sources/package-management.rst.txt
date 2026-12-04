@@ -128,12 +128,15 @@ checked against the file system structure.
 Firmware Files
 ++++++++++++++
 
-The ``adi-firmware`` package provides the firmware for some ADI parts; those
-files usually contain a device profile, the initial configuration data for
-a device.
+Some parts require device profiles, the initial configuration data, among
+other collaterals. Those files are provided by the
+``adi-<type>-firmware`` packages:
 
-The files are installed under */lib/firmware* and the driver defers to probe if
-its requested firmware file is missing.
+* ``adi-rf-firmware``: parts related to radio frequency applications, such as
+  :adi:`ad9088`.
+
+The files are installed under */usr/lib/firmware* and the driver defers to
+probe if its requested firmware file is missing.
 
 Linux Development
 +++++++++++++++++
@@ -141,14 +144,14 @@ Linux Development
 Beyond the boot packages from the previous section, the following Linux
 development packages are provided:
 
-- ``adi-<config>-devel``: Development files for out of tree modules
+- ``adi-<config>-kernel-devel``: Development files for out of tree modules
   compilation.
-- ``adi-<config>-headers``: Header files, for user space (UAPI).
+- ``adi-<config>-kernel-headers``: Header files, for user space (UAPI).
 
 See :external+linux:ref:`kernel_modules` for how to compile out-of-tree kernel
 modules, replacing the "raw S3" steps with the files already provided by the
-``-devel`` Debian package. Example package names: ``adi-zynq-devel``,
-``adi-socfpga-headers``
+``-kernel-devel`` Debian package. Example package names:
+``adi-zynq-kernel-devel``, ``adi-socfpga-kernel-headers``
 
 Discovering Packages
 ~~~~~~~~~~~~~~~~~~~~
