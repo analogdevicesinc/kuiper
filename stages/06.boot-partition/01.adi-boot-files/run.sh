@@ -31,7 +31,7 @@ chroot "${BUILD_DIR}" << EOF
 		| sed -E 's/^CONFIG_ARCH_(.*)=y/\L\1/' \
 		| while read arch; do
 		apt-cache show adi-\$arch-boot >/dev/null 2>&1 \
-		&& apt install adi-\$arch-boot \
+		&& apt install -y adi-\$arch-boot \
 		|| echo "Package adi-\$arch-boot not found for $TARGET_ARCHITECTURE"
 	done
 EOF

@@ -32,7 +32,7 @@ if [ "${CONFIG_RPI_BOOT_FILES}" = y ]; then
 
 		# install package from adi-kuiper package repository
 chroot "${BUILD_DIR}" << EOF
-		apt-get install adi-rpi-boot
+		apt-get install -y adi-rpi-boot
 EOF
 
 	elif [[ ! -z ${ARTIFACTORY_RPI} ]]; then
