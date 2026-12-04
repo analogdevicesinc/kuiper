@@ -53,9 +53,11 @@ echo "Created Claude Code skill dirs"
 mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-sdr/waterfall/SKILL.md /home/analog/.claude/skills/capture-data-pluto/
 mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-sdr/FPVideoDetSkill /home/analog/.claude/skills/
 mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-sdr/sdr_exercises.zip /home/analog/
+cd /home/analog/
 unzip /home/analog/sdr_exercises.zip
 chown -R analog:analog /home/analog/exercises/
 rm -rf /home/analog/sdr_exercises.zip
+cd
 
 chown -R analog:analog /home/analog/.claude/
 
