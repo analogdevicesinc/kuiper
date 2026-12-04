@@ -13,9 +13,25 @@ mkdir -p /home/analog
 apt install -y picocom
 apt install -y fastmcp
 
+
+#Install Genalyzer library
+cd /home/analog/
+git clone --depth 1 https://github.com/analogdevicesinc/genalyzer.git
+cd genalyzer
+mkdir build
+cd build
+cmake ..
+make
+make install
+ldconfig
+
+#Go back to root home
+cd
+
 #Install mcp server pyadi-iio
 python3 -m pip install "pyadi-iio[mcp]" --break-system-packages
 python3 -m pip install "genalyzer[fftw]" --break-system-packages
+python3 -m pip install matplotlib --break-system-packages
 
 # Install Visual Studio Code
 wget -O vscode.deb "https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-arm64"
@@ -37,6 +53,9 @@ echo "Created Claude Code skill dirs"
 mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-sdr/waterfall/SKILL.md /home/analog/.claude/skills/capture-data-pluto/
 mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-sdr/FPVideoDetSkill /home/analog/.claude/skills/
 mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-sdr/sdr_exercises.zip /home/analog/
+unzip /home/analog/sdr_exercises.zip
+chown -R analog:analog /home/analog/exercises/
+rm -rf /home/analog/sdr_exercises.zip
 
 chown -R analog:analog /home/analog/.claude/
 
