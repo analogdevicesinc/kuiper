@@ -47,16 +47,18 @@ systemctl enable install-claude-code.service
 
 mkdir -p /home/analog/.claude/skills/
 mkdir -p /home/analog/.claude/skills/capture-data-pluto/
+mkdir -p /home/analog/Desktop/
 
 echo "Created Claude Code skill dirs"
 
 mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-sdr/waterfall/SKILL.md /home/analog/.claude/skills/capture-data-pluto/
 mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-sdr/FPVideoDetSkill /home/analog/.claude/skills/
-mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-sdr/sdr_exercises.zip /home/analog/
-cd /home/analog/
-unzip /home/analog/sdr_exercises.zip
-chown -R analog:analog /home/analog/exercises/
-rm -rf /home/analog/sdr_exercises.zip
+mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-sdr/sdr_exercises.zip /home/analog/Desktop/
+mv /stages/07.extra-tweaks/01.extra-scripts/examples-rpi5-sdr/what-sw-for-my-sdr.html /home/analog/Desktop/
+cd /home/analog/Desktop/
+unzip /home/analog/Desktop/sdr_exercises.zip
+chown -R analog:analog /home/analog/Desktop/exercises/
+rm -rf /home/analog/Desktop/sdr_exercises.zip
 cd
 
 chown -R analog:analog /home/analog/.claude/

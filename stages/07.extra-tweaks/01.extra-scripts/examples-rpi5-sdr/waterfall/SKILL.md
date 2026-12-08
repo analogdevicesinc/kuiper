@@ -24,8 +24,104 @@ there is no Pluto-specific tool; the device is reached through the same
 - **Single channel (1R1T).** `rx()` returns a 1-D complex array — no channel extraction needed.
 - **No boot stage needed.** Pluto boots itself from its own flash and enumerates over USB.
 
+## Prerequisite: the pyadi-iio MCP Server
+
+Do this check before the workflow. If the tools `connect_device`, `set_property`, `configure_dds`
+and `capture_rx_data` are already available in the session (their full names carry the server
+name, e.g. `mcp__pyadi-iio__connect_device`), the server is installed — skip this section.
+
+If they are not, install and register the server yourself; do not stop and ask the user to do it.
+The server ships inside the `pyadi-iio` Python package (version 0.0.21 or newer) as the module
+`adi.mcp_server` and the console script `pyadi-iio-mcp`. It speaks MCP over stdio, so
+"installing" means: a Python environment with the package, plus one entry in the agent's MCP
+configuration that launches it.
+
+**1. Check whether it is only unregistered.** It may be installed but not added to this agent:
+```
+claude mcp list
+pyadi-iio-mcp --help          # or: which pyadi-iio-mcp  /  where pyadi-iio-mcp
+python3 -c "import adi.mcp_server, fastmcp; print('ok')"
+```
+If the import prints `ok`, go straight to step 4 with that interpreter
+(`<python> -m adi.mcp_server`) or the script's absolute path.
+
+**2. Check the system prerequisites.**
+- Python 3.10 or newer (`fastmcp` needs it).
+- The libiio C library: `iio_info -V`. If the command is missing, install libiio first
+  (`sudo apt install libiio0 libiio-utils` on Debian/Ubuntu, `brew install libiio` on macOS, the
+  libiio installer from the libiio GitHub releases on Windows). This needs administrator rights:
+  if `sudo` asks for a password, give the user the command to run and wait for it.
+- Note the libiio major version that `iio_info -V` prints. It decides `<pylibiio spec>` below:
+  `pylibiio<1` for libiio 0.x, `pylibiio>=1` for libiio 1.x. Leaving it out lets pip pick the
+  newest pylibiio, which fails at import against a libiio 0.x library.
+
+**3. Build the environment.** Use a dedicated venv in a location that outlives the working
+directory, so the registered path stays valid:
+```
+python3 -m venv ~/.venvs/pyadi-iio-mcp
+~/.venvs/pyadi-iio-mcp/bin/pip install --upgrade pip
+~/.venvs/pyadi-iio-mcp/bin/pip install "pyadi-iio[mcp]" "<pylibiio spec>"
+```
+The `mcp` extra pulls in `fastmcp` and `numpy`. To build from source instead — needed when the
+published package is older than 0.0.21, lacks `adi/mcp_server.py`, or a fix from `main` is
+wanted — install straight from the repository:
+```
+~/.venvs/pyadi-iio-mcp/bin/pip install "<pylibiio spec>" \
+    "pyadi-iio[mcp] @ git+https://github.com/analogdevicesinc/pyadi-iio.git"
+```
+or from a local checkout (`-e` keeps it editable):
+```
+git clone https://github.com/analogdevicesinc/pyadi-iio.git
+~/.venvs/pyadi-iio-mcp/bin/pip install "<pylibiio spec>" -e "./pyadi-iio[mcp]"
+```
+Verify before registering — this needs no hardware:
+```
+~/.venvs/pyadi-iio-mcp/bin/python -c "import iio, adi, adi.mcp_server; print(adi.__version__, hasattr(adi, 'Pluto'))"
+```
+It must print a version and `True`. On Windows the venv's programs are in
+`%USERPROFILE%\.venvs\pyadi-iio-mcp\Scripts\` (`python.exe`, `pip.exe`, `pyadi-iio-mcp.exe`).
+
+Adding `PyQt5 pyqtgraph` to the same `pip install` lets this venv also run the live viewer
+(**Live FFT Viewer**, step 2), so no second environment is needed.
+
+**4. Register the server with the agent.** Always use the absolute path of the script, never
+rely on `PATH`. For Claude Code (user scope, so it is available from every directory):
+```
+claude mcp add --scope user pyadi-iio -- "$HOME/.venvs/pyadi-iio-mcp/bin/pyadi-iio-mcp"
+claude mcp list        # must show  pyadi-iio: ... - ✓ Connected
+```
+Keep the server name `pyadi-iio`. For other MCP clients (Claude Desktop, VS Code, Cursor…), add
+the equivalent entry to their MCP configuration file:
+```json
+{
+  "mcpServers": {
+    "pyadi-iio": { "command": "/home/<user>/.venvs/pyadi-iio-mcp/bin/pyadi-iio-mcp" }
+  }
+}
+```
+If `claude mcp list` reports the server as failed, run the script by hand: it should print
+`Starting MCP server 'pyadi-iio' with transport 'stdio'` and wait on stdin (Ctrl-C to stop); an
+import error printed instead is the cause — usually the pylibiio/libiio mismatch from step 2.
+
+**5. Get the tools into the session.** A server registered while a session is running is not
+loaded into that session. Check whether the `connect_device` tool has appeared; if not, tell the
+user the server is installed and ask them to reconnect (`/mcp`) or restart the session
+(`claude --continue` resumes this conversation), then carry on with the workflow.
+
+If the user would rather not restart, finish this run without the MCP: write the viewer script
+(see **Live FFT Viewer**) and run it with the venv's Python and the standalone radio options,
+which do the same setup, tone and capture through pyadi-iio directly —
+```
+~/.venvs/pyadi-iio-mcp/bin/python <out dir>/waterfall.py --uri <uri> --sample-rate 3000000 \
+    --lo 2450000000 --bandwidth 2000000 --rx-gain 30 --tx-gain -30 --loopback 0 \
+    --tone 200000 --fft-size 65536 --save ./capture/data.npy
+```
+— and use the MCP tools from the next session on.
+
 ## Workflow
 
+0. Make sure the pyadi-iio MCP tools are available; if not, install and register the server as
+   described in **Prerequisite: the pyadi-iio MCP Server** above.
 1. Determine the IIO URI. If `pipeline_config.json` exists and has `boot.uri`, use it. Otherwise
    default to `ip:192.168.2.1` (Pluto's USB-Ethernet address); alternatives are `ip:pluto.local`
    and `usb:`.
