@@ -11,8 +11,7 @@ mkdir -p /home/analog
 
 # Install Debian package for general exercises
 apt install -y picocom
-apt install -y fastmcp
-
+apt install -y python3-virtualenv
 
 #Install Genalyzer library
 cd /home/analog/
@@ -28,10 +27,16 @@ ldconfig
 #Go back to root home
 cd
 
-#Install mcp server pyadi-iio
-python3 -m pip install "pyadi-iio[mcp]" --break-system-packages
+# Install pyadi-iio system-wide for the exercises
+# No [mcp] extra: it would pull fastmcp and a conflicting rpds-py
+python3 -m pip install pyadi-iio --break-system-packages
 python3 -m pip install "genalyzer[fftw]" --break-system-packages
 python3 -m pip install matplotlib --break-system-packages
+
+# Create venv for MCP servers. Avoids version conflict for rpds-py between pip (needed by fastmcp) and apt-get (needed by gnuradio)
+python3 -m virtualenv --system-site-packages /home/analog/.venv-mcp
+# Install the pyadi-iio MCP server (and fastmcp) in the venv only
+/home/analog/.venv-mcp/bin/pip install "pyadi-iio[mcp]"
 
 # Install Visual Studio Code
 wget -O vscode.deb "https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-arm64"
@@ -59,6 +64,8 @@ chown -R analog:analog /home/analog/exercises/
 rm -rf /home/analog/sdr_exercises.zip
 cd
 
-chown -R analog:analog /home/analog/.claude/
+# Many of the previous steps leave files that are owned by root.
+# Change everything in /home/analog to be owned by analog
+chown -R analog:analog /home/analog
 
 echo 'export PATH="/home/analog/.local/bin:$PATH"' >> /etc/bash.bashrc
