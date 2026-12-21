@@ -28,3 +28,4 @@ bsdextrautils
 python3-pip
 cloud-guest-utils
 gpiod
+libi2c-dev
